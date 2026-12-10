@@ -1,0 +1,18 @@
+[Unit]
+Description=Queue worker for the ingest pipeline
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ingest
+Group=ingest
+WorkingDirectory=/srv/ingest
+ExecStart=/usr/bin/env python3 -m ingest.worker
+Restart=on-failure
+RestartSec=3
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target
