@@ -1,0 +1,14 @@
+[Unit]
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=python3 worker.py
+Restart=always
+RemainAfterExit=sometimes
+KillMode=control-group
+KillMode=mixed
+ExecStrat=/bin/true
+
+[Install]
+WantedBy=multi-user.target
